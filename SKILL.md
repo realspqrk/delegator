@@ -7,7 +7,7 @@ description: >
   ranked matrix, filtered by what this machine has and what is near its usage limit.
   Use when the user says /delegate, delegate, Delegator, or harness-subagent (the old
   name), asks for another vendor's model or a second opinion, or names a CLI or a model
-  such as Astra, Sol, Terra, Luna, Opus, Opus 5.5, Fable, Fable 5.2, Sonnet, Sonnet 5.5,
+  such as Astra, Sol, Terra, Luna, Opus, Opus 5.6, Fable, Fable 5.2, Sonnet, Sonnet 5.6,
   Haiku, Grok 4.7, Muse, Wonder, Wonder Full, Spark, Ember, Gemini Helium, Gemini 4
   Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, or Gemini 4 Argon. Do not use to install
   those CLIs. Do not use if this session was launched by this skill (the prompt starts
@@ -17,7 +17,7 @@ license: MIT
 compatibility: Requires claude, codex, grok, agy, and/or muse on PATH. Windows needs Git Bash. Python 3.8+.
 metadata:
   author: realspqrk
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # Delegator

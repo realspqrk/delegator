@@ -32,6 +32,7 @@ You stay in your agent. It becomes the parent. For each task it picks a CLI, wri
 
 ## What's new in 0.10
 
+- **Claude Opus 5.6 and Sonnet 5.6 (0.10.1).** "Opus" and "Sonnet" now select the models of 21 Dec 2026, at the 5.5 prices. They need Claude Code 2.1.354 or later (`claude update`). Opus 5.5 and Sonnet 5.5 stay available by version. The matrix order is unchanged until independent results and user reports agree.
 - **Gemini Helium.** Google's new fast model (18 Dec 2026) succeeds Hydrogen at the same price and is now the `agy` pick for lookups and tests.
 - **X gets its own row.** `social` sends posts, threads, trends and breaking news to Grok, the only CLI with X search tools. A headless run on 18 Dec 2026 called them; xAI documents them for its API, not for `grok -p`, and some accounts get web search only, so the brief asks the child to name the tools it used. Research keeps Grok for the same reason.
 - **"Can every agent work in this repo?"** `health.sh --project . --live` checks each CLI for login (a timeout is inconclusive, not logged out), billing blocks, quota and cool-offs, trust for that exact folder, and which rule files it should read. It then runs one short read-only canary through each usable CLI, which also shows whether Muse trusts the folder and whether each CLI loaded the project rules. It exits non-zero when a CLI the router would pick is blocked or unproven.
@@ -119,7 +120,7 @@ One plan from each of the three big vendors:
 |---|---|---|---|
 | **Agent** | Claude Code | Codex | Antigravity (`agy`) |
 | **Usage a month, at API prices** | **≈ $4,640** of Opus 5.5 (46×) | **≈ $1,025** of GPT-6.1 Sol (10×), measured before OpenAI doubled the Pro 100 allowance | **≈ $2,580** of Gemini 4 Neon (26×) |
-| **Models** | Opus 5.5, Sonnet 5.5, Haiku 5.5; Fable up to half the weekly limit | GPT-6.3 Astra, 6.2 Sol, 6.1 Terra, 6 Luna | Gemini Helium, Gemini 4 Neon, Carbon, Hydrogen; also Claude Opus and Sonnet |
+| **Models** | Opus 5.6, Sonnet 5.6, Haiku 5.5; Fable up to half the weekly limit | GPT-6.3 Astra, 6.2 Sol, 6.1 Terra, 6 Luna | Gemini Helium, Gemini 4 Neon, Carbon, Hydrogen; also Claude Opus and Sonnet |
 | **Limits** | 5× Pro, per 5 hours and per week | no 5-hour limit; a weekly allowance | 5× AI Pro; refills every 5 hours up to a weekly cap |
 | **Images in the agent** | none | `$imagegen` (gpt-image-2); image turns use limits 3–5× faster | Nano Banana 3, transparent PNGs |
 | **First pick in** | 5 rows: review, tests, docs, copy, translation | 14 rows, among them implementation, long features, architecture, design, frontend, computer use, security | 4 rows: research, debugging, images, image edits |
@@ -153,7 +154,7 @@ SAY   Spawning Astra high for <task>.
 ARGS  --backend codex --model gpt-6.3-astra --effort high --tag review
 NEXT  agy gemini-4-neon xhigh
 NEXT  codex gpt-6.2-sol high
-SKIP  claude claude-opus-5-5: same vendor as you; a review needs another vendor
+SKIP  claude claude-opus-5-6: same vendor as you; a review needs another vendor
 SKIP  claude claude-fable-5-2: same vendor as you; a review needs another vendor
 ```
 

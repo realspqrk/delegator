@@ -102,8 +102,8 @@ EOF
   fi
 }
 
-live_one claude claude-opus-5-5
-live_one claude claude-sonnet-5-5
+live_one claude claude-opus-5-6
+live_one claude claude-sonnet-5-6
 live_write claude claude-haiku-5-5
 live_one codex gpt-6.3-astra
 live_one codex gpt-6.2-sol

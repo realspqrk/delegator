@@ -1,6 +1,6 @@
 # Models
 
-Spoken names resolve to these ids. Prices are USD per million tokens, standard rate, short context, as published on 2026-09-22, plus Sonnet 5.5 on 2026-09-29, GPT-6.1 Sol on 2026-09-30, Haiku 5.5 and the Muse models on 2026-10-12, Muse Wonder Full on 2026-10-13, GPT-6.1 Terra on 2026-10-27, Fable 5.2 and Muse Ember on 2026-11-11, GPT-6.2 Astra and GPT-6.2 Sol on 2026-11-18, and GPT-6.3 Astra and Muse Ember 1.1 on 2026-12-12. A higher effort does not change the per-token rate. It spends more tokens, and those tokens are billed at the output rate.
+Spoken names resolve to these ids. Prices are USD per million tokens, standard rate, short context, as published on 2026-09-22, plus Sonnet 5.5 on 2026-09-29, GPT-6.1 Sol on 2026-09-30, Haiku 5.5 and the Muse models on 2026-10-12, Muse Wonder Full on 2026-10-13, GPT-6.1 Terra on 2026-10-27, Fable 5.2 and Muse Ember on 2026-11-11, GPT-6.2 Astra and GPT-6.2 Sol on 2026-11-18, and GPT-6.3 Astra and Muse Ember 1.1 on 2026-12-12, and Opus 5.6 and Sonnet 5.6 on 2026-12-21. A higher effort does not change the per-token rate. It spends more tokens, and those tokens are billed at the output rate.
 
 `spawn.sh` without `--effort` keeps the CLI default. A host passes `--effort` anyway; [routing.md](routing.md) and `scripts/route.py` give the effort range per task. This file is the catalog behind that matrix.
 
@@ -12,29 +12,33 @@ Sections: [Claude Code](#claude-code-claude) · [Codex](#codex-codex) · [Grok B
 
 | Say | Id | Input | Output | Efforts |
 |---|---|---:|---:|---|
-| Opus 5.5, Opus | `claude-opus-5-5` | 4 | 20 | low, medium, high, xhigh, max |
+| Opus 5.6, Opus | `claude-opus-5-6` | 4 | 20 | low, medium, high, xhigh, max |
+| Opus 5.5 | `claude-opus-5-5` | 4 | 20 | low, medium, high, xhigh, max |
 | Fable 5.2, Fable | `claude-fable-5-2` | 8 | 40 | low, medium, high, xhigh, max |
 | Fable 5.1 | `claude-fable-5-1` | 10 | 50 | low, medium, high, xhigh, max |
 | Opus 5 | `claude-opus-5` | 5 | 25 | low, medium, high, xhigh, max |
 | Fable 5 | `claude-fable-5` | 10 | 50 | low, medium, high, xhigh, max |
-| Sonnet 5.5, Sonnet | `claude-sonnet-5-5` | 2 | 10 | low, medium, high, xhigh, max |
+| Sonnet 5.6, Sonnet | `claude-sonnet-5-6` | 2 | 10 | low, medium, high, xhigh, max |
+| Sonnet 5.5 | `claude-sonnet-5-5` | 2 | 10 | low, medium, high, xhigh, max |
 | Sonnet 5 | `claude-sonnet-5` | 2 | 10 | low, medium, high, xhigh, max |
 | Haiku 5.5, Haiku | `claude-haiku-5-5` | 0.10 | 0.50 | low, medium, high, xhigh, max |
 
-Opus 5.5 shipped 2026-09-22. Sonnet 5.5 shipped 2026-09-28 and needs Claude Code 2.1.284 or later. On the Anthropic API the short aliases `opus` and `sonnet` point at Opus 5.5 and Sonnet 5.5. This skill passes the full id. Saying Sonnet selects Sonnet 5.5. Opus 5, Fable 5, and Sonnet 5 are still served and stay under their versioned names.
+Opus 5.6 and Sonnet 5.6 shipped 2026-12-21 at the 5.5 prices and need Claude Code 2.1.354 or later. Saying Opus or Sonnet selects them. On the Anthropic API, Claude Code's `opus` and `sonnet` aliases point at them too. This skill passes the full id. Opus 5.5, Sonnet 5.5, Opus 5, Fable 5, and Sonnet 5 are still served and stay under their versioned names. The effort levels are the same five, but Anthropic says a level does not mean the same amount of thinking as on 5.5; it says to start Opus 5.6 at `medium`. Safety classifiers can pass a flagged request to an earlier Claude model, so a report may not be all 5.6 work: cybersecurity, biology, and research in cryptography, number theory, or complexity theory on both models, and LLM pretraining research on Opus 5.6. On 2026-12-21 both answered a `claude -p` call at `low` in Claude Code 2.1.354.
+
+Opus 5.5 shipped 2026-09-22. Sonnet 5.5 shipped 2026-09-28 and needs Claude Code 2.1.284 or later.
 
 Fable 5.2 shipped 2026-11-09 and needs Claude Code 2.1.321 or later. Saying Fable selects it; in Claude Code the `fable` alias resolves to Fable 5.2 too, except in Claude apps gateway sessions, where it stays Fable 5. Fable 5.1 and Fable 5 are still served as legacy models and stay under their versioned names. Fable 5.2 supports auto mode. Under `claude -p`, Fable can bill usage credits without asking, depending on plan and seat tier. Claude Mythos 5.2 shipped the same day for verified organizations only, so it is not listed. On 2026-11-11 a Fable 5.2 call at `low` in Claude Code 2.1.322 replied, and an invented id failed.
 
 Haiku 5.5 shipped 2026-10-07 and needs Claude Code 2.1.293 or later. Saying Haiku selects it. Its price is for prompts up to 100k tokens; above that a request pays 0.50 input and 2.50 output. Haiku 4.5 is not listed, so spawn.sh refuses it. It does not support auto mode, so `claude -p --permission-mode auto` starts in Manual and every edit is denied, which ends in `no-verdict`. Haiku 5.5 supports auto mode. On 2026-10-12 a Haiku 5.5 spawn at `low` wrote a file and returned `ok-report`.
 
-Sonnet 5.5 recalibrates its effort levels relative to Sonnet 5, so an effort that suited Sonnet 5 is not the same spend on Sonnet 5.5. Claude Code defaults Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 to `medium`. The Claude Platform API defaults Sonnet 5.5 and Fable 5.2 to `high`.
+Sonnet 5.5 recalibrates its effort levels relative to Sonnet 5, so an effort that suited Sonnet 5 is not the same spend on Sonnet 5.5. Claude Code defaults Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5 to `medium`. The Claude Platform API defaults Sonnet 5.5 and Fable 5.2 to `high`, and Opus 5.6 and Sonnet 5.6 to `medium`.
 
 Vendor descriptions, from the Claude Code model docs (accessed 2026-09-29; Fable 5.2 default 2026-11-11).
 
 | Effort | What Anthropic says |
 |---|---|
 | low | Quick exchanges you review each result of, such as brainstorming, a first sketch, or a rename. |
-| medium | The default on Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5. Day-to-day work with a clear scope, such as implementing a feature. On other models it trades some intelligence for fewer tokens. |
+| medium | The default on Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5. Day-to-day work with a clear scope, such as implementing a feature. On other models it trades some intelligence for fewer tokens. |
 | high | Work where verification matters or edge cases are likely, such as fixing a bug in an existing codebase. The default on Fable 5.1, Fable 5, Opus 5, and Sonnet 5. |
 | xhigh | Deeper reasoning, higher token spend. |
 | max | Hard problems you want worked through without you. May show diminishing returns and overthinking. |
@@ -43,6 +47,23 @@ Published scores that name an effort.
 
 | Model | Benchmark | Score | Effort on that score |
 |---|---|---:|---|
+| Opus 5.6 | FrontierCode 2.0 | 57.6% | xhigh, its best |
+| Opus 5.6 | FrontierCode 2.0 | 56% | medium |
+| Sonnet 5.6 | FrontierCode 2.0 | 52.1% | xhigh, its best |
+| Sonnet 5.6 | FrontierCode 2.0 | 47% | medium |
+| Sonnet 5.6 | FrontierCode 2.0 | 42.1% | low |
+| Opus 5.5 | FrontierCode 2.0 | 47.3% | max, its best |
+| Sonnet 5.5 | FrontierCode 2.0 | 42.2% | max, its best |
+| Opus 5.6 | CursorBench 4.1 | 63.9% | max |
+| Fable 5.2 | CursorBench 4.1 | 61.3% | max |
+| Sonnet 5.6 | CursorBench 4.1 | 58.9% | max |
+| Sonnet 5.6 | CursorBench 4.1 | 51.1% | medium |
+| Opus 5.5 | CursorBench 4.1 | 58.1% | max |
+| Opus 5.5 | CursorBench 4.1 | 50.0% | medium |
+| Opus 5.6 | AA Intelligence Index v5.1 | 65 | max |
+| Opus 5.6 | AA Intelligence Index v5.1 | 62 | xhigh |
+| Sonnet 5.6 | AA Intelligence Index v5.1 | 59 | max |
+| Sonnet 5.6 | AA Intelligence Index v5.1 | 57 | xhigh |
 | Fable 5.2 | FrontierCode 2.0 | 49.1% | xhigh, its best |
 | Fable 5.2 | FrontierCode 2.0 | 45.7% | max |
 | Fable 5.2 | FrontierCode 2.0 | 45.3% | high |
@@ -74,9 +95,11 @@ Published scores that name an effort.
 | Haiku 5.5 | CursorBench 4.0 | 36.9% | medium |
 | Haiku 5.5 | CursorBench 4.0 | 30.9% | low |
 
+The Opus 5.6, Sonnet 5.6, and CursorBench 4.1 rows, and the 5.5 rows on FrontierCode 2.0, come from the Opus 5.6 and Sonnet 5.6 system card, sections 8.3, 8.4, and 8.7; the medium FrontierCode rows come from the launch post. Cognition, Cursor, and Artificial Analysis ran those benchmarks. Cognition rescored all models in November 2026, which moved Fable 5.2 at xhigh from 49.1% to 50.2%, so do not compare the new FrontierCode 2.0 rows with the Fable rows below them. CursorBench 4.1 is not 4.0. On Terminal-Bench 4.1, Anthropic's own run gives Opus 5.6 73.0% (Opus 5.5 69.2%) and Sonnet 5.6 67.9%, just under Sonnet 5.5's 68.8%. Both 5.6 models also score below their 5.5 versions on two professional-work boards, GDPval-AA v2.1 and AA-Briefcase v1.1.
+
 Fable 5.2 also scores lower on FrontierCode 2.0 at max than at xhigh. FrontierCode 2.0 is not v1.1, so do not compare its rows with the v1.1 rows. Its FrontierCode and CursorBench rows come from the Fable 5.2 system card, sections 8.4 and 8.8. Cognition and Cursor ran those benchmarks, and Cursor's own chart shows the same CursorBench numbers. Sonnet 5.5 scores lower on FrontierCode at max than at xhigh. Anthropic's footnote says that at max it more often ran a multi-subagent code review, which led to timeouts or edits beyond the task. The medium and high Sonnet 5.5 rows come from the per-effort cost charts on the announcement page, not its headline table.
 
-Sources: https://platform.claude.com/docs/en/about-claude/pricing, https://code.claude.com/docs/en/model-config, https://www.anthropic.com/news/claude-opus-5-5, and https://www.anthropic.com/claude-sonnet-5-5 (accessed 2026-09-29). Haiku 5.5: the same pricing and model-config pages, and https://code.claude.com/docs/en/permission-modes for auto mode support (accessed 2026-10-12). Fable 5.2: https://platform.claude.com/docs/en/about-claude/models/overview, the same pricing, model-config, and permission-modes pages, https://www.anthropic.com/claude/fable, https://www.anthropic.com/claude-fable-and-mythos-5-2, the system card at https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card, and https://cursor.com/cursorbench (accessed 2026-11-11). Haiku 5.5 scores: the Haiku 5.5 system card, https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf, and https://cursor.com/docs/models/claude-haiku-5-5 (accessed 2026-10-12)
+Sources: https://platform.claude.com/docs/en/about-claude/pricing, https://code.claude.com/docs/en/model-config, https://www.anthropic.com/news/claude-opus-5-5, and https://www.anthropic.com/claude-sonnet-5-5 (accessed 2026-09-29). Haiku 5.5: the same pricing and model-config pages, and https://code.claude.com/docs/en/permission-modes for auto mode support (accessed 2026-10-12). Fable 5.2: https://platform.claude.com/docs/en/about-claude/models/overview, the same pricing, model-config, and permission-modes pages, https://www.anthropic.com/claude/fable, https://www.anthropic.com/claude-fable-and-mythos-5-2, the system card at https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card, and https://cursor.com/cursorbench (accessed 2026-11-11). Haiku 5.5 scores: the Haiku 5.5 system card, https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf, and https://cursor.com/docs/models/claude-haiku-5-5 (accessed 2026-10-12). Opus 5.6 and Sonnet 5.6: the same overview and model-config pages, https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6, https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6, https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6, and the system card at https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card (accessed 2026-12-21)
 
 ## Codex (`codex`)
 
@@ -249,7 +272,7 @@ agy also offers Orchestrator ids (`gemini-pro-orchestrator` for Carbon, `gemini-
 
 agy serves Claude Opus 5.5 and Sonnet 5.5 on paid (non-trial) AI Pro and above. Choosing one binds you to Anthropic's commercial terms (Antigravity terms, clause 8).
 
-On 2026-12-01 (Google AI Pro, agy 1.5.20), six `agy models` calls in a row listed Neon, Carbon, Hydrogen, the three Orchestrators, Claude Opus 5.5, and Sonnet 5.5. Argon, Gemini 3.8 Flash, and GPT-OSS were gone. The models page now lists Argon and Gemini 3.8 Flash for Enterprise only, with no removal date. On 2026-11-23 the same account still listed Argon and 3.8 Flash. On 2026-12-12 (agy 1.5.29) the list was unchanged. On 2026-12-18 (agy 1.6.0) three calls in a row listed Helium, Neon, Carbon, Hydrogen, two Orchestrators (Neon, Carbon), and Claude Opus 5.5 and Sonnet 5.5 at low to high; the Argon Orchestrator was gone. The Gemini API changelog (2026-12-01) says that from 2026-12-15 API calls to `gemini-4-argon` route to `gemini-4-carbon` at Carbon rates. That is the Gemini API, not Antigravity, whose models page still lists Argon for Enterprise; check `agy models` before relying on Argon.
+On 2026-12-01 (Google AI Pro, agy 1.5.20), six `agy models` calls in a row listed Neon, Carbon, Hydrogen, the three Orchestrators, Claude Opus 5.5, and Sonnet 5.5. Argon, Gemini 3.8 Flash, and GPT-OSS were gone. The models page now lists Argon and Gemini 3.8 Flash for Enterprise only, with no removal date. On 2026-11-23 the same account still listed Argon and 3.8 Flash. On 2026-12-12 (agy 1.5.29) the list was unchanged. On 2026-12-18 (agy 1.6.0) three calls in a row listed Helium, Neon, Carbon, Hydrogen, two Orchestrators (Neon, Carbon), and Claude Opus 5.5 and Sonnet 5.5 at low to high; the Argon Orchestrator was gone. On 2026-12-21 it listed the same models, without Opus 5.6 or Sonnet 5.6. The Gemini API changelog (2026-12-01) says that from 2026-12-15 API calls to `gemini-4-argon` route to `gemini-4-carbon` at Carbon rates. That is the Gemini API, not Antigravity, whose models page still lists Argon for Enterprise; check `agy models` before relying on Argon.
 
 `agy models` lists ids with the effort built in, such as `gemini-4-neon-xhigh` or `gemini-4-carbon-high`. Such an id takes no `--effort`. To choose the effort with `--effort`, pass the base id, such as `gemini-4-neon`. The CLI help lists `low`, `medium`, `high`, `xhigh`, and `max` (agy 1.5.15), but each model takes only some of them, and agy names the allowed set when you pass another one.
 

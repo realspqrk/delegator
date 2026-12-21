@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18",
-  "about": "Default picks per task, best first. Notation: <cli> <model>[<effort for an easy instance>-<effort for a hard one>]. Opt-in models (Fable, Wonder Full, Grok 4.7 Fast) are skipped unless config.json allows them. Evidence per row: references/routing.md.",
+  "updated": "2026-12-21",
+  "about": "Default picks per task, best first. Notation: <cli> <model>[<effort for an easy instance>-<effort for a hard one>]. Opt-in models (Fable, Wonder Full, Grok 4.7 Fast) are skipped unless config.json allows them. Opus and Sonnet scores without a version were read before the 5.6 models shipped (2026-12-21) and belong to earlier versions. Evidence per row: references/routing.md.",
   "cli_defaults": {
     "claude": "claude sonnet[medium-high]",
     "codex": "codex sol[medium-high]",
@@ -28,13 +28,13 @@
       {"pick": "claude opus[medium-high]", "why": "fallback without X access: web search only"}]},
     {"id": "implement", "label": "Implementation from a clear brief", "confidence": "medium", "picks": [
       {"pick": "codex astra[medium-high]", "why": "FrontierCode-AA 2.0 44.8% at medium; users: 6.3 medium matches 6.2 Sol high"},
-      {"pick": "claude sonnet[medium-high]", "why": "Anthropic: Sonnet for well-scoped coding"},
+      {"pick": "claude sonnet[medium-high]", "why": "Anthropic: Sonnet for well-scoped coding; Sonnet 5.6 FrontierCode 2.0 47% at medium, 52.1% at xhigh"},
       {"pick": "agy neon[medium-high]", "why": "FrontierCode-AA 2.0 43.3% at high; users"},
       {"pick": "codex sol[medium-high]", "why": "OpenAI: Sol for application features"}]},
     {"id": "feature", "label": "Large feature, long autonomous run", "confidence": "medium", "picks": [
       {"pick": "codex astra[high-xhigh]", "why": "CursorBench 4.1 64.4% at xhigh; users"},
       {"pick": "agy neon[high-xhigh]", "why": "CursorBench 4.1 65.4% at xhigh; xhigh drains quota fast"},
-      {"pick": "claude opus[high-xhigh]", "why": "users: stays on one project longest"},
+      {"pick": "claude opus[high-xhigh]", "why": "users: stays on one project longest; Opus 5.6 CursorBench 4.1 63.9% at max"},
       {"pick": "claude fable[high-xhigh]", "why": "Anthropic: hardest long runs"}]},
     {"id": "debug", "label": "Debugging, root cause", "confidence": "medium", "picks": [
       {"pick": "agy neon[high-xhigh]", "why": "Google: repository-wide debugging; users' diagnosis model"},
@@ -106,7 +106,7 @@
       {"pick": "claude opus[medium-high]", "why": "Anthropic: computer use; stops for permission more"}]},
     {"id": "devops", "label": "Shell, infra, CI", "confidence": "medium", "picks": [
       {"pick": "codex astra[medium-high]", "why": "Terminal-Bench 4.1 68.7% at high"},
-      {"pick": "claude sonnet[medium-high]", "why": "Terminal-Bench 4.0 70.6%; half the shell runs"},
+      {"pick": "claude sonnet[medium-high]", "why": "Sonnet 5.5 Terminal-Bench 4.0 70.6% at max; half the shell runs"},
       {"pick": "agy neon[high-xhigh]", "why": "Terminal-Bench 4.1 63.6% at xhigh"},
       {"pick": "muse ember[medium-high]", "why": "Meta: terminal commands and automation"}]},
     {"id": "security", "label": "Security audit", "review": true, "confidence": "medium", "picks": [

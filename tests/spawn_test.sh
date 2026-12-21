@@ -23,12 +23,16 @@ GPT-5.6 Sol|codex gpt-5.6-sol
 Luna|codex gpt-6-luna
 Terra|codex gpt-6.1-terra
 GPT-5.6 Terra|codex gpt-5.6-terra
-Opus|claude claude-opus-5-5
+Opus|claude claude-opus-5-6
+Opus 5.6|claude claude-opus-5-6
+Opus 5.5|claude claude-opus-5-5
 Opus 5|claude claude-opus-5
 Fable|claude claude-fable-5-2
 Fable 5.1|claude claude-fable-5-1
 Fable 5|claude claude-fable-5
-Sonnet|claude claude-sonnet-5-5
+Sonnet|claude claude-sonnet-5-6
+Sonnet 5.6|claude claude-sonnet-5-6
+Sonnet 5.5|claude claude-sonnet-5-5
 Sonnet 5|claude claude-sonnet-5
 Haiku|claude claude-haiku-5-5
 Grok 4.7|grok grok-4.7
@@ -87,8 +91,8 @@ if [[ -z "$dupes" ]]; then ok "registry names are unique"; else fail_msg "duplic
 # --- command shape per CLI (dry-run) ---
 
 new_run
-run_cmd "$BASH_BIN" "$SPAWN" --model "Opus 5.5" --effort high --project "$ROOT" --run "$run" --dry-run
-if [[ "$ec" -eq 0 && "$out" == *"--model claude-opus-5-5"* && "$out" == *"--effort high"* && "$out" == *"--session-id"* && "$out" == *"Edit"* && "$out" == *"Write"* ]]; then
+run_cmd "$BASH_BIN" "$SPAWN" --model "Opus 5.6" --effort high --project "$ROOT" --run "$run" --dry-run
+if [[ "$ec" -eq 0 && "$out" == *"--model claude-opus-5-6"* && "$out" == *"--effort high"* && "$out" == *"--session-id"* && "$out" == *"Edit"* && "$out" == *"Write"* ]]; then
   ok "claude: id, effort, session id, write tools"
 else
   fail_msg "claude dry-run (exit=$ec out=$out err=$err)"
@@ -1632,7 +1636,7 @@ env PATH="$STUBS:$PATH" STUB_OUT='VERDICT — A' STUB_SLEEP=4 STUB_READY="$slot_
   "$BASH_BIN" "$SPAWN" --model Sonnet --project "$ROOT" --run "$slot_a" >/dev/null 2>&1 & pid_a=$!
 wait_for "$slot_a/ready" || true
 new_run
-(wait_for "$run/status.json" running && "$PYTHON" -c 'import sys, time; sys.path.insert(0, sys.argv[1]); import runs; runs.set_cooloff("claude", "claude-sonnet-5-5", time.time() + 600, "test", "slot-a")' "$ROOT/scripts") &
+(wait_for "$run/status.json" running && "$PYTHON" -c 'import sys, time; sys.path.insert(0, sys.argv[1]); import runs; runs.set_cooloff("claude", "claude-sonnet-5-6", time.time() + 600, "test", "slot-a")' "$ROOT/scripts") &
 run_cmd env PATH="$STUBS:$PATH" STUB_OUT='VERDICT — Q' DELEGATOR_MAX_CLAUDE=1 DELEGATOR_SLOT_WAIT=30 \
   "$BASH_BIN" "$SPAWN" --model Sonnet --project "$ROOT" --run "$run"
 wait "$pid_a" || true
@@ -1650,7 +1654,7 @@ env PATH="$STUBS:$PATH" STUB_OUT='VERDICT — A' STUB_SLEEP=20 STUB_READY="$slot
   "$BASH_BIN" "$SPAWN" --model Sonnet --project "$ROOT" --run "$slot_a" >/dev/null 2>&1 & pid_a=$!
 wait_for "$slot_a/ready" || true
 new_run
-(wait_for "$run/status.json" running && sleep 1 && "$PYTHON" -c 'import sys, time; sys.path.insert(0, sys.argv[1]); import runs; runs.set_cooloff("claude", "claude-sonnet-5-5", time.time() + 600, "test", "peer")' "$ROOT/scripts") &
+(wait_for "$run/status.json" running && sleep 1 && "$PYTHON" -c 'import sys, time; sys.path.insert(0, sys.argv[1]); import runs; runs.set_cooloff("claude", "claude-sonnet-5-6", time.time() + 600, "test", "peer")' "$ROOT/scripts") &
 queue_start=$SECONDS
 run_cmd env PATH="$STUBS:$PATH" STUB_OUT='VERDICT — W' DELEGATOR_MAX_CLAUDE=1 DELEGATOR_SLOT_WAIT=120 DELEGATOR_COOLOFF_RECHECK=1 \
   "$BASH_BIN" "$SPAWN" --model Sonnet --project "$ROOT" --run "$run"

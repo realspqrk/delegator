@@ -68,7 +68,7 @@ class Route(unittest.TestCase):
     def test_missing_cli_and_config_switch_fall_through(self):
         self.assertEqual(self.run_pick(scan=scan(codex="missing"))["pick"]["cli"], "agy")
         result = self.run_pick(config={"clis": {"codex": {"use": False}, "agy": {"use": False}}})
-        self.assertEqual(result["pick"]["model"], "claude-opus-5-5")
+        self.assertEqual(result["pick"]["model"], "claude-opus-5-6")
         self.assertIn("switched off", result["skipped"][0]["reason"])
         self.assertEqual(self.run_pick(skip=("codex",))["pick"]["cli"], "agy")
 
@@ -85,7 +85,7 @@ class Route(unittest.TestCase):
         no_neon = scan()
         no_neon["clis"]["agy"]["catalog"] = ["gemini-4-hydrogen-low"]
         result = self.run_pick(scan=no_neon, config={"clis": {"codex": {"use": False}}})
-        self.assertEqual(result["pick"]["model"], "claude-opus-5-5")
+        self.assertEqual(result["pick"]["model"], "claude-opus-5-6")
         fable = [s for s in result["skipped"] if s["model"] == "claude-fable-5-2"]
         self.assertTrue(fable == [] or "opt-in" in fable[0]["reason"])
         only_fable = self.run_pick(scan=scan(codex="missing", agy="missing"),
@@ -183,15 +183,15 @@ class Route(unittest.TestCase):
         head = self.run_pick(model="carbon", difficulty="hard", scan=scan(agy="missing"))["pick"]
         self.assertEqual((head["cli"], head["model"], head["effort"], head["named"]), ("agy", "gemini-4-carbon", "high", True))
         # Named on a review task while you are that vendor: the user wins.
-        self.assertEqual(self.run_pick("review", model="opus", self_vendor="anthropic")["pick"]["model"], "claude-opus-5-5")
+        self.assertEqual(self.run_pick("review", model="opus", self_vendor="anthropic")["pick"]["model"], "claude-opus-5-6")
 
     def test_unusable_effort_skips_instead_of_crashing(self):
         only_low = scan()  # hydrogen is listed at low only
         result = self.run_pick(scan=only_low, config={"routes": {"debug": ["agy hydrogen[medium-high]", "claude sonnet[high]"]}})
-        self.assertEqual(result["pick"]["model"], "claude-sonnet-5-5")
+        self.assertEqual(result["pick"]["model"], "claude-sonnet-5-6")
         self.assertIn("no allowed effort", result["skipped"][0]["reason"])
         capped = self.run_pick(config={"routes": {"debug": ["claude opus[max]", "claude sonnet[high]"]}})
-        self.assertEqual(capped["pick"]["model"], "claude-sonnet-5-5")
+        self.assertEqual(capped["pick"]["model"], "claude-sonnet-5-6")
 
     def test_named_model_details(self):
         # Unregistered agy ids carry their effort in the id: no flag.

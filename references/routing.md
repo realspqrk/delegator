@@ -1,6 +1,8 @@
 # Routing evidence
 
-Why each row of the [decision matrix](../scripts/routing.json) ranks its picks the way it does. Read on 2026-12-18.
+Why each row of the [decision matrix](../scripts/routing.json) ranks its picks the way it does. Read on 2026-12-18; matrix updated 2026-12-21.
+
+Claude Opus 5.6 and Sonnet 5.6 shipped on 2026-12-21, after this evidence was read. `opus` and `sonnet` now select them, but Opus and Sonnet scores without a version belong to earlier versions. The order did not change. The two coding boards run by outsiders disagree: on FrontierCode 2.0, Opus 5.6 (57.6%) and Sonnet 5.6 (52.1%), both at xhigh, lead GPT-6.3 Astra (44.1%) and Neon (46.2%); on CursorBench 4.1, Opus 5.6 (63.9% at max) stays behind Astra (64.4% at xhigh) and Neon (65.4% at xhigh). No user reports exist yet.
 
 Three kinds of evidence, gathered in parallel by three models of three vendors and reconciled by the parent. The users lane runs on Grok, the only CLI that reads X directly:
 
@@ -102,12 +104,13 @@ Confidence says how much the order would survive a new data point: **high** when
 `implement` · confidence: **medium**
 
 1. `codex astra[medium-high]` — FrontierCode-AA 2.0 44.8% at medium; users: 6.3 medium matches 6.2 Sol high
-2. `claude sonnet[medium-high]` — Anthropic: Sonnet for well-scoped coding
+2. `claude sonnet[medium-high]` — Anthropic: Sonnet for well-scoped coding; Sonnet 5.6 FrontierCode 2.0 47% at medium, 52.1% at xhigh
 3. `agy neon[medium-high]` — FrontierCode-AA 2.0 43.3% at high; users
 4. `codex sol[medium-high]` — OpenAI: Sol for application features
 
+- Benchmarks: [FrontierCode 2.0, run by Cognition; Claude Opus 5.6 and Sonnet 5.6 system card, section 8.4](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)
 - Benchmarks: [FrontierCode-AA 2.0](https://www.benchleader.com/benchmarks/aa_frontiercode_20)
-- Vendors: [Anthropic Sonnet 5.5 overview](https://platform.claude.com/docs/en/models/sonnet-5-5/overview)
+- Vendors: [Anthropic: choosing a model (Sonnet 5.6 for well-scoped coding)](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
 - Users: [6.3 Astra as the new default (@theo, 2026-12-14)](https://x.com/theo/status/2132289660064067836)
 - Users: [r/OpenAI: 6.3 medium vs 6.2 Sol high (2026-12-12)](https://www.reddit.com/r/OpenAI/comments/1yiqbua/i_will_never_use_62_sol_on_plus_again/)
 
@@ -119,9 +122,10 @@ Confidence says how much the order would survive a new data point: **high** when
 
 1. `codex astra[high-xhigh]` — CursorBench 4.1 64.4% at xhigh; users
 2. `agy neon[high-xhigh]` — CursorBench 4.1 65.4% at xhigh; xhigh drains quota fast
-3. `claude opus[high-xhigh]` — users: stays on one project longest
+3. `claude opus[high-xhigh]` — users: stays on one project longest; Opus 5.6 CursorBench 4.1 63.9% at max
 4. `claude fable[high-xhigh]` — Anthropic: hardest long runs *(opt-in)*
 
+- Benchmarks: [CursorBench 4.1, run by Cursor; Claude Opus 5.6 and Sonnet 5.6 system card, section 8.7](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)
 - Benchmarks: [CursorBench 4.1](https://cursor.com/cursorbench)
 - Vendors: [OpenAI GPT-6.3 Astra release](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra)
 - Users: [Neon long runs and quota (@quxiaoyin, 2026-12-01)](https://x.com/quxiaoyin/status/2127826059622064534)
@@ -344,7 +348,7 @@ Confidence says how much the order would survive a new data point: **high** when
 `devops` · confidence: **medium**
 
 1. `codex astra[medium-high]` — Terminal-Bench 4.1 68.7% at high
-2. `claude sonnet[medium-high]` — Terminal-Bench 4.0 70.6%; half the shell runs
+2. `claude sonnet[medium-high]` — Sonnet 5.5 Terminal-Bench 4.0 70.6% at max; half the shell runs
 3. `agy neon[high-xhigh]` — Terminal-Bench 4.1 63.6% at xhigh
 4. `muse ember[medium-high]` — Meta: terminal commands and automation
 
