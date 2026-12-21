@@ -144,8 +144,8 @@ $ python3 scripts/route.py detect      # python on Windows
 claude  ok    logged-in      subscription:max_20x
 codex   ok    logged-in      subscription
 grok    ok    logged-in      account
-agy     ok    login-unknown  -  catalog: 14 ids
-muse    ok    login-unknown  -
+agy     ok    no login cmd   -  catalog: 14 ids
+muse    ok    no login cmd   -
 config: ~/.config/delegator/config.json (none; route.py init writes one)
 
 $ python3 scripts/route.py pick review --difficulty hard --self anthropic
