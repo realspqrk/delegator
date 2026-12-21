@@ -628,7 +628,7 @@ def probe(name, spec):
             # Binary cannot start (e.g. a Windows npm shim reached from WSL); a login check would mislead.
             return {"state": "broken", "version": "broken", "login": "-", "login_text": "", "binary": binary}
         version = (out or err).strip().splitlines()[0] if (out or err).strip() else "ok"
-    login, text = "login-unknown", ""
+    login, text = "no login cmd", ""  # agy, muse: no documented login query
     if spec.get("auth"):
         login, text = check_login(binary, spec)
         if login != "logged-in":
