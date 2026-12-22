@@ -70,6 +70,8 @@ if cli == "muse" and args == ["usage", "--json"]:
 sys.exit(0)
 '''
 CLIS = ("claude", "codex", "grok", "agy", "muse")
+# Pinned: these tests break the first pick, whichever model the shipped matrix ranks first.
+ROUTES = {"routes": {"implement": ["codex astra[medium-high]", "claude sonnet[medium-high]", "agy neon[medium-high]"]}}
 
 
 def make_stubs(names=CLIS, cmd_only=()):
@@ -108,6 +110,7 @@ class Health(unittest.TestCase):
                     "DELEGATOR_CONFIG": str(self.tmp / "config.json"), "DELEGATOR_BASH": BASH or ""}
         for key in [k for k in os.environ if k.startswith("STUB_") or k in ("DELEGATOR_RUN", "HARNESS_SUBAGENT_RUN")]:
             self.env[key] = ""
+        self.config(ROUTES)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -280,16 +283,13 @@ class Health(unittest.TestCase):
         self.assertIn("no independent pick", self.routed(report, "review")["findings"][0]["reason"])
         self.assertEqual(code, 1)
 
-    def test_muse_billing_block_routed_is_exit_1(self):
+    def test_muse_billing_block_is_skipped_by_the_route(self):
         self.config({"routes": {"implement": ["muse spark[medium]", "codex astra[high]"]}})
         report, code = self.check(tasks=["implement"],
                                   env={"STUB_MUSE_USAGE": json.dumps({"allowance": None, "reason": "no_allowance"})})
         self.assertEqual((report["clis"]["muse"]["status"], report["clis"]["muse"]["login"]), ("blocked", "no allowance"))
-        block = self.routed(report, "implement")["findings"][0]
-        self.assertEqual(block["severity"], "block")
-        self.assertIn("--skip muse", block["remedy"])
-        self.assertIn("codex", block["remedy"])  # the next ready pick
-        self.assertEqual(code, 1)
+        self.assertIn("codex", self.routed(report, "implement")["pick"])  # the next ready pick
+        self.assertEqual(code, 0)
 
     def test_stale_route_cache_still_picks_a_blocked_cli(self):
         self.state.mkdir(parents=True, exist_ok=True)
@@ -663,7 +663,7 @@ class Health(unittest.TestCase):
             with contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as done:
                 route.reg.health(False)
             scan = route.detect(refresh=True)
-            res = route.pick("implement", scan=scan, config={})
+            res = route.pick("implement", scan=scan, config=ROUTES)
             with contextlib.redirect_stdout(io.StringIO()) as said:
                 route.print_pick(res)
         rows = {line.split("\t")[0]: line.split("\t") for line in out.getvalue().splitlines()}
@@ -682,7 +682,7 @@ class Health(unittest.TestCase):
         self.write_cache(clis)
         with unittest.mock.patch.dict(os.environ, self.env):
             scan = route.detect()
-            res = route.pick("implement", scan=scan, config={})
+            res = route.pick("implement", scan=scan, config=ROUTES)
             with contextlib.redirect_stdout(io.StringIO()) as said:
                 route.print_pick(res)
         self.assertEqual((scan["clis"]["codex"]["state"], scan["clis"]["agy"]["state"], scan["clis"]["claude"]["state"]),

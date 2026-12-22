@@ -379,6 +379,7 @@ def probe_cli(cli, spec, project, config, routing):
         state, why = muse_usage(path)
         row["login"] = {"no-allowance": "no allowance"}.get(state, state)
         if state == "no-allowance":
+            row["route_state"] = route.NO_ALLOWANCE  # route.py skips it too
             add("billing", "block", why + ": a billing or plan block, every Muse run fails with 402",
                 "fix billing at https://dev.meta.ai/billing (or the plan), then rerun health")
         elif state == "logged-out":

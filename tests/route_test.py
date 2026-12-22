@@ -115,6 +115,34 @@ class Route(unittest.TestCase):
         self.assertEqual(review["pick"]["cli"], "codex")
         self.assertIn("another vendor", review["skipped"][0]["reason"])
 
+    def test_next_reviewer_comes_from_a_new_vendor(self):
+        config = {"routes": {"review": ["codex astra[high]", "codex sol[high]", "agy neon[high]", "agy neon[medium]",
+                                        "grok grok 4.7[high]"]}}
+        got = self.run_pick("review", config=config, self_vendor="anthropic")
+        self.assertEqual([got["pick"]["cli"]] + [o["cli"] for o in got["next"]], ["codex", "agy", "grok", "codex", "agy"])
+        # Not a review: rank order stays.
+        plain = self.run_pick("debug", config={"routes": {"debug": config["routes"]["review"]}})
+        self.assertEqual([o["cli"] for o in plain["next"]], ["codex", "agy", "agy", "grok"])
+
+    def test_muse_without_allowance_is_skipped(self):
+        probe = lambda name, spec: {"state": "ok", "version": "1", "login": "-", "login_text": ""}  # noqa: E731
+        for blocked in (True, False):
+            found = route.detect(refresh=True, probe=probe, catalog=lambda: None, no_allowance=lambda: blocked)
+            got = self.run_pick(scan=found, config={"routes": {"debug": ["muse spark[high]", "codex sol[high]"]}})
+            self.assertEqual(got["pick"]["cli"], "codex" if blocked else "muse")
+        (Path(STATE) / "detect.json").unlink()
+        for out, want in (('{"allowance":null,"reason":"no_allowance"}', True), ('{"allowance":{"plan":"x"}}', False),
+                          ("", False), ("[]", False)):
+            with unittest.mock.patch.object(route.reg.shutil, "which", return_value="muse"), \
+                    unittest.mock.patch.object(route.reg, "run_checked", return_value=(0, out, "")):
+                self.assertIs(route.muse_no_allowance(), want, out)
+
+    def test_output_explains_the_pick(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            route.print_pick(dict(self.run_pick(), confidence="low", note="n"))
+        self.assertIn("WHY   a  [row confidence: low]\nNOTE  n\n", buf.getvalue())
+
     def test_named_cli_and_author_vendor(self):
         muse = self.run_pick(cli_filter="muse")["pick"]
         self.assertEqual((muse["model"], muse["effort"]), ("muse-spark-1.3", "medium"))

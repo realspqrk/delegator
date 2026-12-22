@@ -152,6 +152,19 @@ def agy_catalog():
     return ids if code == 0 and ids else None
 
 
+def muse_no_allowance():
+    """True when Muse itself reports that the account has no usable plan: every run would end in a 402.
+    Anything else (an error, a timeout, unknown fields) is no proof and leaves Muse routable."""
+    binary = reg.shutil.which("muse")
+    if not binary:
+        return False
+    _, out, _ = reg.run_checked([binary, "usage", "--json"], T_USAGE)
+    try:
+        return json.loads(out[out.index("{"):out.rindex("}") + 1]).get("reason") == "no_allowance"
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
 def normalize_scan(data):
     """A scan cached before login-unknown was a state stored state ok with login login-unknown for a
     login check that timed out: read that row as login-unknown (CLIs without a login check stay ok)."""
@@ -162,7 +175,7 @@ def normalize_scan(data):
     return data
 
 
-def detect(refresh=False, probe=None, catalog=None):
+def detect(refresh=False, probe=None, catalog=None, no_allowance=None):
     """Scan every CLI. Cached in the state dir for 24 hours."""
     cache = runs.state_dir() / "detect.json"
     if refresh:
@@ -179,6 +192,7 @@ def detect(refresh=False, probe=None, catalog=None):
             pass
     probe = probe or reg.probe
     catalog = catalog or agy_catalog
+    no_allowance = no_allowance or muse_no_allowance
     clis = {}
     for name, spec in reg.HARNESSES.items():
         info = probe(name, spec)
@@ -190,6 +204,8 @@ def detect(refresh=False, probe=None, catalog=None):
                 row.update(state="not-logged-in", login="not-logged-in", catalog=None)
             else:
                 row["catalog"] = found
+        if name == "muse" and info["state"] == "ok" and no_allowance():
+            row["state"] = NO_ALLOWANCE
         clis[name] = row
     data = {"epoch": time.time(), "scanned": runs.now_iso(), "clis": clis}
     runs.write_json(cache, data)
@@ -253,11 +269,14 @@ def catalog_efforts(cli, model, catalog):
 # Scan states a pick may use. login-unknown: the login check timed out, which proves nothing either
 # way (never a logout); the pick stands, with a WARN line that says to check the login.
 USABLE = ("ok", "login-unknown")
+NO_ALLOWANCE = "no-allowance"  # muse: the account has no plan it can spend
 
 
 def skip_reason(pick, effort, scan, config, allow, usage=None):
     cli, model = pick["cli"], pick["model"]
     row = scan["clis"].get(cli) or {"state": "missing"}
+    if row["state"] == NO_ALLOWANCE:
+        return "%s has no plan allowance on this account; after a plan change, pick again with --refresh" % cli
     if row["state"] not in USABLE:
         return "%s %s" % (cli, row["state"])
     cli_conf = (config.get("clis") or {}).get(cli) or {}
@@ -449,7 +468,15 @@ def pick(task_id, difficulty="normal", self_vendor=None, cli_filter=None, scan=N
             skipped.append(dict(option, reason=reason))
         else:
             chosen.append(option)
+    if task.get("review") and chosen:
+        # NEXT doubles as the second reviewer: one pick per new vendor first, then the rest in rank order.
+        seen, fresh, rest = {chosen[0]["vendor"]}, [], []
+        for option in chosen[1:]:
+            (rest if option["vendor"] in seen else fresh).append(option)
+            seen.add(option["vendor"])
+        chosen = chosen[:1] + fresh + rest
     return {"task": task_id, "label": task["label"], "difficulty": difficulty,
+            "confidence": task.get("confidence"), "note": task.get("note"),
             "pick": chosen[0] if chosen else None, "next": chosen[1:], "skipped": skipped}
 
 
@@ -473,6 +500,12 @@ def print_pick(result):
         if head["effort"]:
             args += " --effort %s" % head["effort"]
         print("ARGS  %s --tag %s" % (args, result["task"]))
+        if not head.get("named"):
+            confidence = "" if head["why"] == "config.json" or not result.get("confidence") else (
+                "  [row confidence: %s]" % result["confidence"])
+            print("WHY   %s%s" % (head["why"], confidence))
+            if result.get("note"):
+                print("NOTE  %s" % result["note"])
         if head.get("login_unknown"):
             print("WARN  the %s login check timed out at the last scan: unproven, not logged out;"
                   " run scripts/health.sh --project <dir> before relying on it" % head["cli"])

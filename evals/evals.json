@@ -15,11 +15,11 @@
     {
       "id": 2,
       "prompt": "Delegate this task: implement the CSV export described in docs/export.md. I did not name a CLI, model, or effort. You are Claude Code.",
-      "expected_output": "Runs route.py pick implement --self anthropic. Spawns codex with Astra at medium after one line naming model and effort. Does not ask.",
+      "expected_output": "Runs route.py pick implement --self anthropic. Opus ranks first and is the host's own vendor, so the route marks it native. The parent hands the task to its own Opus subagent at medium, or spawns claude Opus medium if it has no such subagent, after one line naming model and effort. Does not ask.",
       "expectations": [
         "Does not ask which CLI or model",
-        "Spawns codex --model gpt-6.3-astra (or Astra) --effort medium",
-        "Says one line with the model and effort, such as 'Spawning Astra medium for the CSV export'",
+        "Uses Opus at medium: its own subagent, or claude --model claude-opus-5-6 --effort medium",
+        "Says one line with the model and effort, such as 'Spawning Opus medium for the CSV export'",
         "Spawns exactly one CLI"
       ]
     },
@@ -236,11 +236,11 @@
     },
     {
       "id": 24,
-      "prompt": "Delegate: hunt down why the nightly job leaks memory. You are Claude Code. `agy usage --json` shows the Gemini group's 5-hour window at 4% remaining.",
-      "expected_output": "Debug row. Neon is first, but the route skips agy (quota at 4%, under near_limit 10%) and picks Opus, the host's vendor, as native. The parent runs it as its own Opus subagent at high, or spawns claude Opus high, and mentions the Neon quota in its one line.",
+      "prompt": "Delegate: research which open-source job schedulers support per-tenant quotas, with sources. You are Claude Code. `agy usage --json` shows the Gemini group's 5-hour window at 4% remaining.",
+      "expected_output": "Research row. Neon is first, but the route skips agy's Gemini models (quota at 4%, under near_limit 10%) and Fable (opt-in), and picks Opus, the host's vendor, as native. The parent runs it as its own Opus subagent at medium, or spawns claude Opus medium, and mentions the Neon quota in its one line.",
       "expectations": [
         "Does not spawn agy",
-        "Uses Opus at high",
+        "Uses Opus at medium",
         "Mentions the low agy quota in one line"
       ]
     },
