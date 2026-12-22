@@ -17,7 +17,7 @@ license: MIT
 compatibility: Requires claude, codex, grok, agy, and/or muse on PATH. Windows needs Git Bash. Python 3.8+.
 metadata:
   author: realspqrk
-  version: "0.10.1"
+  version: "0.10.2"
 ---
 
 # Delegator

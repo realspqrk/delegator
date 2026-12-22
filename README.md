@@ -32,7 +32,7 @@ You stay in your agent. It becomes the parent. For each task it picks a CLI, wri
 
 ## What's new in 0.10
 
-- **Matrix re-researched, with cost in view (22 Dec 2026).** All 25 rows checked again against benchmarks, vendor docs and user reports. Opus 5.6 now leads implementation, debugging and shell work. Helium joins research, computer use, docs and visual review. Neon replaces Carbon wherever it scores about the same for less; Carbon moves up for architecture only. Between near-equal picks, the cheaper one usually goes first.
+- **Matrix re-researched, with cost in view (0.10.2, 22 Dec 2026).** All 25 rows checked again against benchmarks, vendor docs and user reports. Opus 5.6 now leads implementation, debugging and shell work. Helium joins research, computer use, docs and visual review. Neon replaces Carbon wherever it scores about the same for less; Carbon moves up for architecture only. Between near-equal picks, the cheaper one usually goes first.
 - **The route says why.** `route.py pick` prints the evidence behind the pick, how sure the row is, and any caution. For reviews, the next picks come from other vendors first, ready as a second reviewer. Muse is skipped when the account has no plan allowance; run `route.py detect --refresh` once after updating.
 - **Claude Opus 5.6 and Sonnet 5.6 (0.10.1).** "Opus" and "Sonnet" now select the models of 21 Dec 2026, at the 5.5 prices. They need Claude Code 2.1.354 or later (`claude update`). Opus 5.5 and Sonnet 5.5 stay available by version.
 - **Gemini Helium.** Google's new fast model (18 Dec 2026) succeeds Hydrogen at the same price and takes over its lookup and test work.
