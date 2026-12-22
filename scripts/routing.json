@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-22",
-  "about": "Default picks per task, best first. Notation: <cli> <model>[<effort for an easy instance>-<effort for a hard one>]. Opt-in models (Fable, Wonder Full, Grok 4.7 Fast) are skipped unless config.json allows them. Scores name the effort they ran at; many boards run only max, which the router does not use by default. Evidence per row: references/routing.md.",
+  "about": "Default picks per task, best first. Notation: <cli> <model>[<effort for an easy instance>-<effort for a hard one>]. Opt-in models (Fable, Wonder Full, Grok 4.7 Fast) are skipped unless config.json allows them. Scores name their effort where the board states it; many boards run only max, which the router does not use by default. Evidence per row: references/routing.md.",
   "cli_defaults": {
     "claude": "claude sonnet[medium-high]",
     "codex": "codex sol[medium-high]",
@@ -10,8 +10,8 @@
   },
   "tasks": [
     {"id": "lookup", "label": "Lookup, extraction, summary", "confidence": "medium", "picks": [
-      {"pick": "codex luna[low-medium]", "why": "OpenAI: Luna for extraction and triage"},
       {"pick": "claude haiku[low-medium]", "why": "Anthropic: Haiku for extraction; users measured it as the read-only scout"},
+      {"pick": "codex luna[low-medium]", "why": "OpenAI: Luna for extraction and triage"},
       {"pick": "agy helium[low-medium]", "why": "Google: Helium at low for quick lookups and parallel subagents; users: faster repo search than Hydrogen"},
       {"pick": "muse ember[low-medium]", "why": "Meta: Ember for repeated lookups and extraction; lowest token price of all"}]},
     {"id": "research", "label": "Web research, current facts", "confidence": "medium", "picks": [
@@ -34,7 +34,7 @@
       {"pick": "agy neon[medium-high]", "why": "FrontierCode-AA 2.0 43.3% at high; users"},
       {"pick": "codex sol[medium-high]", "why": "OpenAI: Sol for application features"}]},
     {"id": "feature", "label": "Large feature, long autonomous run", "confidence": "medium", "picks": [
-      {"pick": "codex astra[high-xhigh]", "why": "CursorBench 4.1 64.4% at xhigh; users"},
+      {"pick": "codex astra[high-xhigh]", "why": "CursorBench 4.1 64.4% at xhigh for $6.49 a task, Neon $10.67; users"},
       {"pick": "agy neon[high-xhigh]", "why": "CursorBench 4.1 65.4% at xhigh, LiveBench Long Agentic 82.6%; xhigh drains quota fast"},
       {"pick": "claude opus[medium-high]", "why": "CursorBench 4.1 61.0% at high for half Astra's cost, no gain at xhigh; Anthropic: multi-hour coding agents"},
       {"pick": "claude fable[high-xhigh]", "why": "LiveBench Long Agentic 82.9% at xhigh; Anthropic: hardest long runs"}]},
@@ -45,8 +45,8 @@
       {"pick": "claude sonnet[medium-high]", "why": "LiveBench Coding 88.1% at max for under half of Opus's cost"},
       {"pick": "claude fable[high-xhigh]", "why": "SWE-bench Multimodal 62.3% at high"},
       {"pick": "muse wonder[high-xhigh]", "why": "Meta: debugging across large repos"}]},
-    {"id": "review", "label": "Code review, second opinion", "review": true, "confidence": "high", "picks": [
-      {"pick": "claude opus[high-xhigh]", "why": "CodeRabbit: 85.1% of critical bugs at high, best of the board; MacroscopeBench F1 83.5 at xhigh"},
+    {"id": "review", "label": "Code review, second opinion", "review": true, "confidence": "medium", "picks": [
+      {"pick": "claude opus[high-xhigh]", "why": "CodeRabbit: 85.1% of critical bugs at high, best of the board, 78.1% at xhigh; MacroscopeBench F1 83.5 at xhigh"},
       {"pick": "codex astra[medium-high]", "why": "MacroscopeBench F1 81.6 at high, 92.4% precision; users: catches what others skip"},
       {"pick": "agy neon[high-xhigh]", "why": "MacroscopeBench F1 80.2 at high; Google: Orchestrator reviewer"},
       {"pick": "claude sonnet[medium-high]", "why": "MacroscopeBench F1 83.6 at high, level with Opus at a third of the cost"},
@@ -56,10 +56,10 @@
     {"id": "architecture", "label": "Architecture, heavy decisions, plans", "review": true, "confidence": "medium", "picks": [
       {"pick": "codex astra[high-xhigh]", "why": "AI Decathlon architecture 91.7 at xhigh; OpenAI: complex decisions"},
       {"pick": "agy carbon[high]", "why": "Google: coordinator and system design; users: Carbon plans, Neon executes; slow, heavy on quota"},
-      {"pick": "claude opus[high-xhigh]", "why": "Anthropic: complex systems engineering, opusplan"},
       {"pick": "agy neon[high-xhigh]", "why": "AI Decathlon architecture 79.7 at xhigh; Google: default Orchestrator planner"},
+      {"pick": "claude opus[high-xhigh]", "why": "Anthropic: complex systems engineering, opusplan"},
       {"pick": "claude fable[high-xhigh]", "why": "users: planning and killing bad approaches"}]},
-    {"id": "refactor", "label": "Refactor or migration across files", "confidence": "high", "picks": [
+    {"id": "refactor", "label": "Refactor or migration across files", "confidence": "medium", "picks": [
       {"pick": "codex astra[medium-xhigh]", "why": "Code Migration v1.1 91.8% at max; OpenAI migration row"},
       {"pick": "claude opus[high]", "why": "Vals Index migration sample 85.7% at high; Anthropic: large-scale refactoring"},
       {"pick": "claude sonnet[high-xhigh]", "why": "Vals Index migration sample 84.5% at high, half the price of Opus"},
@@ -68,7 +68,7 @@
     {"id": "tests", "label": "Writing tests", "confidence": "low", "picks": [
       {"pick": "claude sonnet[medium-high]", "why": "Anthropic: well-scoped coding; a tester's regression tests at medium matched high"},
       {"pick": "codex sol[medium-high]", "why": "OpenAI: write and test code"},
-      {"pick": "agy helium[medium-high]", "why": "Google: Helium for unit tests of well-defined functions; one user saw it add a failing test"},
+      {"pick": "agy helium[medium-high]", "why": "Google: Helium for unit tests of well-defined functions; behind Sol because a user saw it add a test of its own that failed"},
       {"pick": "agy neon[high-xhigh]", "why": "SWE Atlas test writing 73.3 at xhigh, within the error bars of the top"}]},
     {"id": "frontend", "label": "Frontend UI build", "confidence": "medium", "picks": [
       {"pick": "codex astra[medium-xhigh]", "why": "WebDev Arena frontend 1984 and Vibe Code Bench 85.2%, both at max; OpenAI: web design"},
@@ -85,8 +85,8 @@
       {"pick": "codex astra[high-xhigh]", "why": "WebDev Arena 3D 2063 and AA-3D 1360, both #1 at max; OpenAI 3D row; users"},
       {"pick": "claude fable[xhigh]", "why": "WebDev Arena 3D 1906 at xhigh"},
       {"pick": "claude opus[high-xhigh]", "why": "Anthropic: 3D scenes and simulations from code, new in 5.6; users' first impressions agree"},
-      {"pick": "agy neon[high-xhigh]", "why": "WebDev Arena 3D 1830 at xhigh, above Carbon and cheaper"},
-      {"pick": "codex sol[high-xhigh]", "why": "AA-3D 1281 at max, behind Astra only"},
+      {"pick": "codex sol[high-xhigh]", "why": "AA-3D 1281 at max, behind Astra only; above Neon on both 3D boards for less"},
+      {"pick": "agy neon[high-xhigh]", "why": "WebDev Arena 3D 1829 at xhigh, above Carbon and cheaper"},
       {"pick": "muse wonder[high-xhigh]", "why": "Muse Code builds three.js scenes; for mesh files see asset-3d"}]},
     {"id": "image", "label": "Images: icons, sprites, banners, UI art", "confidence": "medium",
      "note": "Subscription tools only. Grok Build documents /imagine for its TUI, not for grok -p.", "picks": [
@@ -112,7 +112,7 @@
       {"pick": "codex sol[high]", "why": "OpenAI: Sol for the highest-quality visual checks"}]},
     {"id": "computer-use", "label": "Computer use, workflow simulation", "confidence": "medium",
      "note": "LiveBench Browser covers web tasks only. For desktop apps, Opus has the best published score here.", "picks": [
-      {"pick": "codex astra[medium-high]", "why": "LiveBench Browser 96.6% at max; users' best computer use"},
+      {"pick": "codex astra[medium-high]", "why": "LiveBench Browser 96.6% at max for $2.98 a task, Opus $12; users' best computer use"},
       {"pick": "agy helium[high-xhigh]", "why": "LiveBench Browser 96.1% at xhigh, above Neon at under a third of its cost; Google: computer use"},
       {"pick": "codex terra[medium-high]", "why": "OpenAI computer-use row; LiveBench Browser 93.1% at max"},
       {"pick": "claude opus[medium-high]", "why": "LiveBench Browser 97.4% and CUA-bench Work 45.0%, both #1 at max; Anthropic: computer use"}]},
@@ -123,8 +123,8 @@
       {"pick": "claude sonnet[high-xhigh]", "why": "Terminal-Bench 4.1 61.6% at xhigh (AA), half the price of Opus"},
       {"pick": "muse ember[medium-high]", "why": "Meta: terminal commands and automation"}]},
     {"id": "security", "label": "Security audit", "review": true, "confidence": "low", "picks": [
-      {"pick": "codex astra[high-xhigh]", "why": "users: won long vulnerability hunts; no board has scored 6.3 Astra"},
-      {"pick": "grok grok 4.7[high-xhigh]", "why": "CWE-Bench-AA 68.3% at xhigh, the only pick here with an independent score"},
+      {"pick": "codex astra[high-xhigh]", "why": "users of the earlier 6.x Astra: won long vulnerability hunts; no board has scored 6.3"},
+      {"pick": "grok grok 4.7[high-xhigh]", "why": "CWE-Bench-AA 68.3% at xhigh, the only pick here with an independent score; second because headless Grok cannot run commands that need approval"},
       {"pick": "agy neon[high-xhigh]", "why": "Google: level with Carbon or better on most of its security tests, at lower cost"},
       {"pick": "claude opus[high-xhigh]", "why": "users: the audit pass; its safeguards can hand security work to an older model or refuse it"}]},
     {"id": "data", "label": "Data analysis, SQL, math", "confidence": "medium", "picks": [
@@ -149,7 +149,7 @@
       {"pick": "codex astra[medium-high]", "why": "users: multi-site keyword work; Previsible SEO quiz 87%"},
       {"pick": "agy neon[medium-high]", "why": "research strength plus web search; Previsible SEO quiz 83%"},
       {"pick": "claude opus[medium-high]", "why": "users: SEO seat next to Astra (5.5)"},
-      {"pick": "grok grok 4.7[medium-high]", "why": "native web and X search; Previsible SEO quiz 82%"}]},
+      {"pick": "grok grok 4.7[medium-high]", "why": "native web and X search; Previsible SEO quiz 82%; last because a headless page fetch that needs approval ends its run"}]},
     {"id": "translate", "label": "Translation, localization", "confidence": "low", "picks": [
       {"pick": "codex sol[medium]", "why": "Lingo.dev 97.95 over 25 languages, best of the picks here"},
       {"pick": "agy neon[medium-high]", "why": "best on the Last Translation Benchmark (47.4%, Sol 38.1%); Lingo.dev 95.60"},

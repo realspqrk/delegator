@@ -130,17 +130,25 @@ class Route(unittest.TestCase):
             found = route.detect(refresh=True, probe=probe, catalog=lambda: None, no_allowance=lambda: blocked)
             got = self.run_pick(scan=found, config={"routes": {"debug": ["muse spark[high]", "codex sol[high]"]}})
             self.assertEqual(got["pick"]["cli"], "codex" if blocked else "muse")
+            if blocked:  # init during a billing block must not switch Muse off for good
+                path = Path(STATE) / "init.json"
+                with unittest.mock.patch.object(route, "config_path", return_value=path):
+                    route.init_config(found)
+                self.assertTrue(json.loads(path.read_text(encoding="utf-8"))["clis"]["muse"]["use"])
+                path.unlink()
         (Path(STATE) / "detect.json").unlink()
-        for out, want in (('{"allowance":null,"reason":"no_allowance"}', True), ('{"allowance":{"plan":"x"}}', False),
-                          ("", False), ("[]", False)):
+        blocked = '{"allowance":null,"reason":"no_allowance"}'
+        for code, out, want in ((0, blocked, True), (None, blocked, False), (0, '{"allowance":{"plan":"x"}}', False),
+                                (0, "", False), (0, "[]", False)):
             with unittest.mock.patch.object(route.reg.shutil, "which", return_value="muse"), \
-                    unittest.mock.patch.object(route.reg, "run_checked", return_value=(0, out, "")):
+                    unittest.mock.patch.object(route.reg, "run_checked", return_value=(code, out, "")):
                 self.assertIs(route.muse_no_allowance(), want, out)
 
     def test_output_explains_the_pick(self):
         buf = io.StringIO()
+        self.routing[1]["debug"].update(confidence="low", note="n")
         with contextlib.redirect_stdout(buf):
-            route.print_pick(dict(self.run_pick(), confidence="low", note="n"))
+            route.print_pick(self.run_pick())
         self.assertIn("WHY   a  [row confidence: low]\nNOTE  n\n", buf.getvalue())
 
     def test_named_cli_and_author_vendor(self):
@@ -177,7 +185,8 @@ class Route(unittest.TestCase):
 
     def test_agy_logged_out_is_not_available(self):
         probe = lambda name, spec: {"state": "ok", "version": "1", "login": "login-unknown", "login_text": ""}  # noqa: E731
-        data = route.detect(refresh=True, probe=probe, catalog=lambda: "not-logged-in")
+        data = route.detect(refresh=True, probe=probe, catalog=lambda: "not-logged-in",
+                            no_allowance=lambda: False)  # never query the real muse
         self.assertEqual(data["clis"]["agy"]["state"], "not-logged-in")
 
     def test_quota_reading_past_its_reset_is_ignored(self):

@@ -18,9 +18,9 @@ An [Agent Skill][agentskills] for [Claude Code][claude] · [Codex][codex] · [Gr
 
 ```text
 you    /delegate find out why the payment tests flake on CI
-agent  Spawning Neon high for the debugging.
+agent  Spawning Opus high for the debugging.
        … 6 min later …
-agent  Neon traced it to a shared fixture clock. I agree with the fix, not with
+agent  Opus traced it to a shared fixture clock. I agree with the fix, not with
        the retry it added. Applying the fix, dropping the retry.
 ```
 
@@ -32,8 +32,8 @@ You stay in your agent. It becomes the parent. For each task it picks a CLI, wri
 
 ## What's new in 0.10
 
-- **Matrix re-researched, with cost in view (22 Dec 2026).** Fresh benchmarks, vendor docs and user reports for all 25 rows. Opus 5.6 now leads implementation, debugging and shell work. Helium joins research, computer use, docs and visual review. Neon replaces Carbon wherever it scores about the same for less; Carbon moves up for architecture only. Between near-equal picks, the cheaper one usually goes first.
-- **The route says why.** `route.py pick` prints the evidence behind the pick, how sure the row is, and any caution. For reviews, the next picks come from other vendors first, ready as a second reviewer. Muse is skipped when the account has no plan allowance.
+- **Matrix re-researched, with cost in view (22 Dec 2026).** All 25 rows checked again against benchmarks, vendor docs and user reports. Opus 5.6 now leads implementation, debugging and shell work. Helium joins research, computer use, docs and visual review. Neon replaces Carbon wherever it scores about the same for less; Carbon moves up for architecture only. Between near-equal picks, the cheaper one usually goes first.
+- **The route says why.** `route.py pick` prints the evidence behind the pick, how sure the row is, and any caution. For reviews, the next picks come from other vendors first, ready as a second reviewer. Muse is skipped when the account has no plan allowance; run `route.py detect --refresh` once after updating.
 - **Claude Opus 5.6 and Sonnet 5.6 (0.10.1).** "Opus" and "Sonnet" now select the models of 21 Dec 2026, at the 5.5 prices. They need Claude Code 2.1.354 or later (`claude update`). Opus 5.5 and Sonnet 5.5 stay available by version.
 - **Gemini Helium.** Google's new fast model (18 Dec 2026) succeeds Hydrogen at the same price and takes over its lookup and test work.
 - **X gets its own row.** `social` sends posts, threads, trends and breaking news to Grok, the only CLI with X search tools. A headless run on 18 Dec 2026 called them; xAI documents them for its API, not for `grok -p`, and some accounts get web search only, so the brief asks the child to name the tools it used. Research keeps Grok for the same reason.
@@ -76,19 +76,19 @@ You stay in your agent. It becomes the parent. For each task it picks a CLI, wri
 <!-- matrix:start -->
 | Task | 1st | 2nd | 3rd | Also good |
 |---|---|---|---|---|
-| **Lookup, extraction, summary** <br><sub>`lookup`</sub> | Luna low–med `codex` | Haiku low–med `claude` | Helium low–med `agy` | Ember low–med `muse` |
+| **Lookup, extraction, summary** <br><sub>`lookup`</sub> | Haiku low–med `claude` | Luna low–med `codex` | Helium low–med `agy` | Ember low–med `muse` |
 | **Web research, current facts** <br><sub>`research`</sub> | Neon high–xhigh `agy` | Fable\* high–xhigh `claude` | Opus med–high `claude` | Helium high–xhigh `agy` · Astra med–high `codex` · Grok 4.7 med–high `grok` |
 | **X pulse: posts, trends, breaking news, sentiment** <br><sub>`social`</sub> | Grok 4.7 med–high `grok` | Neon med–high `agy` | Astra med–high `codex` | Opus med–high `claude` |
 | **Implementation from a clear brief** <br><sub>`implement`</sub> | Opus low–high `claude` | Sonnet med–high `claude` | Astra med–high `codex` | Neon med–high `agy` · Sol med–high `codex` |
 | **Large feature, long autonomous run** <br><sub>`feature`</sub> | Astra high–xhigh `codex` | Neon high–xhigh `agy` | Opus med–high `claude` | Fable\* high–xhigh `claude` |
 | **Debugging, root cause** <br><sub>`debug`</sub> | Opus high–xhigh `claude` | Astra med–high `codex` | Neon high–xhigh `agy` | Sonnet med–high `claude` · Fable\* high–xhigh `claude` · Wonder high–xhigh `muse` |
 | **Code review, second opinion** <br><sub>`review`</sub> | Opus high–xhigh `claude` | Astra med–high `codex` | Neon high–xhigh `agy` | Sonnet med–high `claude` · Terra med–high `codex` · Sol high `codex` · Fable\* med–high `claude` |
-| **Architecture, heavy decisions, plans** <br><sub>`architecture`</sub> | Astra high–xhigh `codex` | Carbon high `agy` | Opus high–xhigh `claude` | Neon high–xhigh `agy` · Fable\* high–xhigh `claude` |
+| **Architecture, heavy decisions, plans** <br><sub>`architecture`</sub> | Astra high–xhigh `codex` | Carbon high `agy` | Neon high–xhigh `agy` | Opus high–xhigh `claude` · Fable\* high–xhigh `claude` |
 | **Refactor or migration across files** <br><sub>`refactor`</sub> | Astra med–xhigh `codex` | Opus high `claude` | Sonnet high–xhigh `claude` | Neon high–xhigh `agy` · Fable\* high `claude` |
 | **Writing tests** <br><sub>`tests`</sub> | Sonnet med–high `claude` | Sol med–high `codex` | Helium med–high `agy` | Neon high–xhigh `agy` |
 | **Frontend UI build** <br><sub>`frontend`</sub> | Astra med–xhigh `codex` | Opus med–high `claude` | Sonnet med–high `claude` | Neon high–xhigh `agy` |
 | **UI/UX design and polish** <br><sub>`design`</sub> | Astra med–xhigh `codex` | Fable\* high–xhigh `claude` | Sonnet med–high `claude` | Opus med–high `claude` · Neon high–xhigh `agy` |
-| **3D in code: WebGL, three.js, games** <br><sub>`3d`</sub> | Astra high–xhigh `codex` | Fable\* xhigh `claude` | Opus high–xhigh `claude` | Neon high–xhigh `agy` · Sol high–xhigh `codex` · Wonder high–xhigh `muse` |
+| **3D in code: WebGL, three.js, games** <br><sub>`3d`</sub> | Astra high–xhigh `codex` | Fable\* xhigh `claude` | Opus high–xhigh `claude` | Sol high–xhigh `codex` · Neon high–xhigh `agy` · Wonder high–xhigh `muse` |
 | **Images: icons, sprites, banners, UI art** <br><sub>`image`</sub> | Neon low–med `agy` | Terra low–med `codex` | Spark low–med `muse` |  |
 | **Image edits: cutouts, restyles, variants** <br><sub>`image-edit`</sub> | Neon low–med `agy` | Spark low–med `muse` | Terra low–med `codex` |  |
 | **3D asset files: GLB meshes, Blender** <br><sub>`asset-3d`</sub> | Spark med–high `muse` | Astra high–xhigh `codex` | Neon high–xhigh `agy` |  |
@@ -103,7 +103,7 @@ You stay in your agent. It becomes the parent. For each task it picks a CLI, wri
 | **Translation, localization** <br><sub>`translate`</sub> | Sol med `codex` | Neon med–high `agy` | Terra med `codex` | Opus med–high `claude` |
 <!-- matrix:end -->
 
-**How to read it.** `Astra med–xhigh` means GPT-6.3 Astra at `medium` for an easy instance of the task, `high` for a normal one, and `xhigh` for a hard one. A `*` marks an opt-in pick, skipped unless you allow it. Each row prefers a different vendor for its fallbacks, so a missing CLI never leaves a task without a pick.
+**How to read it.** `Astra med–xhigh` means GPT-6.3 Astra at `medium` for an easy instance of the task, `high` for a normal one, and `xhigh` for a hard one. A `*` marks an opt-in pick, skipped unless you allow it. Every row ranks at least two vendors, so one missing CLI rarely leaves a task without a pick.
 
 The ranks come from three kinds of evidence, read in December 2026: independent benchmarks (Terminal-Bench, SWE-style suites, LiveBench, Artificial Analysis and Arena leaderboards), each vendor's own guidance on which model and effort to use for what, and what experienced users report from daily work. Sources per row are in [references/routing.md](references/routing.md). Media rows list only what a CLI makes on your plan; no CLI has a verified headless video or audio route on a plan yet, so they are [left out](references/routing.md#not-in-the-matrix). Model ids, prices, and efforts are in [references/models.md](references/models.md).
 
@@ -125,7 +125,7 @@ One plan from each of the three big vendors:
 | **Models** | Opus 5.6, Sonnet 5.6, Haiku 5.5; Fable up to half the weekly limit | GPT-6.3 Astra, 6.2 Sol, 6.1 Terra, 6 Luna | Gemini Helium, Gemini 4 Neon, Carbon, Hydrogen; also Claude Opus and Sonnet |
 | **Limits** | 5× Pro, per 5 hours and per week | no 5-hour limit; a weekly allowance | 5× AI Pro; refills every 5 hours up to a weekly cap |
 | **Images in the agent** | none | `$imagegen` (gpt-image-2); image turns use limits 3–5× faster | Nano Banana 3, transparent PNGs |
-| **First pick in** | 7 rows: implementation, debugging, review, tests, shell and CI, docs, copy | 13 rows, among them long features, architecture, refactoring, design, frontend, computer use, security | 3 rows: research, images, image edits |
+| **First pick in** | 8 rows: lookup, implementation, debugging, review, tests, shell and CI, docs, copy | 12 rows, among them long features, architecture, refactoring, design, frontend, computer use, security | 3 rows: research, images, image edits |
 
 That is **over $8,000 of API usage a month for $300**, before the plans' own API credits, and every first pick in the matrix except X and 3D asset files. Delegator works with fewer plans too, even one; the matrix routes to whatever you have.
 
@@ -154,13 +154,16 @@ $ python3 scripts/route.py pick review --difficulty hard --self anthropic
 PICK  codex gpt-6.3-astra high  [review, hard, rank 2, spawn]
 SAY   Spawning Astra high for <task>.
 ARGS  --backend codex --model gpt-6.3-astra --effort high --tag review
+WHY   MacroscopeBench F1 81.6 at high, 92.4% precision; users: catches what others skip  [row confidence: medium]
 NEXT  agy gemini-4-neon xhigh
+NEXT  codex gpt-6.1-terra high
 NEXT  codex gpt-6.2-sol high
 SKIP  claude claude-opus-5-6: same vendor as you; a review needs another vendor
+SKIP  claude claude-sonnet-5-6: same vendor as you; a review needs another vendor
 SKIP  claude claude-fable-5-2: same vendor as you; a review needs another vendor
 ```
 
-The scan reads only what each CLI's own login and model-list commands print, caches it for 24 hours, and never touches credentials. Only agy offers a quota query (`agy usage --json`); the others are skipped after a real limit, until its reset. Subscriptions are the default assumption, so picks that bill credits stay off unless you opt in. To switch a CLI off, opt in, or set your own order, write a config once (`~/.config/delegator/config.json`, `%APPDATA%\delegator\config.json` on Windows):
+The scan reads only what each CLI's own login, model-list and (for Muse) usage commands print, caches it for 24 hours, and never touches credentials. Only agy documents how much quota is left (`agy usage --json`); Muse says whether the account has an allowance at all. The others are skipped after a real limit, until its reset. Subscriptions are the default assumption, so picks that bill credits stay off unless you opt in. To switch a CLI off, opt in, or set your own order, write a config once (`~/.config/delegator/config.json`, `%APPDATA%\delegator\config.json` on Windows):
 
 ```console
 $ python3 scripts/route.py init       # writes config.json from the scan

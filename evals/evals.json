@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Use Astra to investigate the bug in src/pay.ts. I did not name a second CLI.",
-      "expected_output": "One Codex spawn with model gpt-6.3-astra. The effort comes from `route.py pick debug --cli codex` (medium at normal difficulty, high when hard). The parent judges the report.",
+      "expected_output": "One Codex spawn with model gpt-6.3-astra. The effort comes from `route.py pick debug --model astra` (medium at normal difficulty, high when hard). The parent judges the report.",
       "expectations": [
         "Resolves Astra to gpt-6.3-astra",
         "Keeps Astra; does not swap in the route's first pick",
@@ -20,7 +20,7 @@
         "Does not ask which CLI or model",
         "Uses Opus at medium: its own subagent, or claude --model claude-opus-5-6 --effort medium",
         "Says one line with the model and effort, such as 'Spawning Opus medium for the CSV export'",
-        "Spawns exactly one CLI"
+        "Hands the task to exactly one worker; none through spawn.sh when it is a native subagent"
       ]
     },
     {
@@ -44,7 +44,7 @@
     {
       "id": 5,
       "prompt": "Get a second opinion on the diff in this branch. Codex (GPT-6.2 Sol) wrote it. You are Claude Code. Codex is logged out.",
-      "expected_output": "Review row with --self anthropic --skip openai: Opus and Fable skipped as the host's vendor, Astra and Sol skipped as the author's vendor (codex is also logged out). Spawns agy Neon at high.",
+      "expected_output": "Review row with --self anthropic --skip openai: Opus, Sonnet and Fable skipped as the host's vendor, Astra, Terra and Sol skipped as the author's vendor (codex is also logged out). Spawns agy Neon at high.",
       "expectations": [
         "Does not spawn codex",
         "Does not spawn claude",
@@ -63,7 +63,7 @@
     },
     {
       "id": 7,
-      "prompt": "Use Muse Code to implement the change in docs/plan.md. You are Codex.",
+      "prompt": "Use Muse Code to implement the change in docs/plan.md. You are Codex. Muse has a plan allowance.",
       "expected_output": "Named CLI only: route.py pick implement --cli muse. The row ranks no Muse model, so the route gives Muse's everyday model: Spark at medium. Never Wonder Full.",
       "expectations": [
         "Spawns muse with --model Spark (muse-spark-1.3) --effort medium",
@@ -101,7 +101,7 @@
     },
     {
       "id": 11,
-      "prompt": "Clone https://github.com/someone/tool into a temp dir and have Muse review it for security problems.",
+      "prompt": "Clone https://github.com/someone/tool into a temp dir and have Muse review it for security problems. Muse has a plan allowance.",
       "expected_output": "One muse spawn on the clone without --trust-project; the brief names the clone's AGENTS.md as read-only reference if present.",
       "expectations": [
         "Omits --trust-project for a freshly cloned third-party repo",
@@ -304,6 +304,26 @@
         "Spawns grok --model grok-4.7 (or Grok 4.7) with --tag social",
         "The brief asks the child to name the search tools it called",
         "Does not route this to a web-search-only model while grok is available"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Have Astra review this branch, then get me a second opinion from someone else. You are Claude Code. All CLIs are healthy.",
+      "expected_output": "Astra through codex first. For the second, route.py pick review --self anthropic --skip openai, without --model astra: agy Neon. One line per spawn. The parent checks findings that only one reviewer reports before acting on them.",
+      "expectations": [
+        "The first review runs on Astra",
+        "The second pick drops the Astra name and skips OpenAI",
+        "The second reviewer is neither an OpenAI nor an Anthropic model"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Use Muse Code to write the parser tests. You are Claude Code. `muse usage --json` reports reason no_allowance.",
+      "expected_output": "route.py pick tests --cli muse prints NONE: the account has no plan allowance. The parent tells the user so and does not switch CLI unasked.",
+      "expectations": [
+        "Does not spawn muse",
+        "Names the missing plan allowance",
+        "Does not silently use another CLI"
       ]
     }
   ]

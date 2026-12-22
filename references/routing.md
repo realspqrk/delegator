@@ -6,11 +6,11 @@ Claude Opus 5.6 and Sonnet 5.6 shipped on 2026-12-21 and Gemini Helium on 2026-1
 
 Three kinds of evidence, gathered in parallel by three models of three vendors and reconciled by the parent. The users lane runs on Grok, the only CLI that reads X directly:
 
-- **Benchmarks.** Independent leaderboards, newest version. A score counts only with the effort it ran at. Scores are never averaged across boards.
+- **Benchmarks.** Independent leaderboards, newest version. A score is given with the effort it ran at; where a board does not state one, the row says so or lists it in the sources. Scores are never averaged across boards.
 - **Vendors.** Each vendor's own statement of which model and effort to use for which work.
 - **Users.** What practitioners who run these CLIs daily report, from X, Reddit and Hacker News, late October to 22 December 2026.
 
-Where the three disagree, a row ranks a model higher when two kinds agree. When two picks score about the same, price decides, with API prices as a stand-in for how fast a plan drains. A vendor's claim about its own model counts as one kind of evidence; where it decides a first place because no board measures the task itself, as in visual review, the row says low confidence. Effort ranges start at the vendor's recommended level for easy work and stop at `xhigh`: `max` and `ultra` cost far more for small gains, so the router uses them only when allowed. Fable ranks near the top of several rows, but it can bill usage credits under `claude -p`, so it keeps its rank and is skipped unless allowed. Benchmarks often report `max`; a pick that says `xhigh` is the highest default the router will use.
+Where the three disagree, a row ranks a model higher when two kinds agree. When two picks score about the same, price decides, with list prices per token as a stand-in for how fast a plan drains, or the measured cost per task where a board reports one. A vendor's claim about its own model counts as one kind of evidence; where it decides a first place because no board measures the task itself, as in visual review, the row says low confidence. Effort ranges are chosen per task, from the vendor's advice where it gives any, and stop at `xhigh`: `max` and `ultra` cost far more for small gains, so the router uses them only when allowed. Fable ranks near the top of several rows, but it can bill usage credits under `claude -p`, so it keeps its rank and is skipped unless allowed. Benchmarks often report `max`; a pick that says `xhigh` is the highest default the router will use.
 
 Confidence says how much the order would survive a new data point: **high** when all three kinds agree, **low** when one thin source decides it.
 
@@ -50,8 +50,8 @@ Confidence says how much the order would survive a new data point: **high** when
 
 `lookup` · confidence: **medium**
 
-1. `codex luna[low-medium]` — OpenAI: Luna for extraction and triage
-2. `claude haiku[low-medium]` — Anthropic: Haiku for extraction; users measured it as the read-only scout
+1. `claude haiku[low-medium]` — Anthropic: Haiku for extraction; users measured it as the read-only scout
+2. `codex luna[low-medium]` — OpenAI: Luna for extraction and triage
 3. `agy helium[low-medium]` — Google: Helium at low for quick lookups and parallel subagents; users: faster repo search than Hydrogen
 4. `muse ember[low-medium]` — Meta: Ember for repeated lookups and extraction; lowest token price of all
 
@@ -126,7 +126,7 @@ Confidence says how much the order would survive a new data point: **high** when
 
 `feature` · confidence: **medium**
 
-1. `codex astra[high-xhigh]` — CursorBench 4.1 64.4% at xhigh; users
+1. `codex astra[high-xhigh]` — CursorBench 4.1 64.4% at xhigh for $6.49 a task, Neon $10.67; users
 2. `agy neon[high-xhigh]` — CursorBench 4.1 65.4% at xhigh, LiveBench Long Agentic 82.6%; xhigh drains quota fast
 3. `claude opus[medium-high]` — CursorBench 4.1 61.0% at high for half Astra's cost, no gain at xhigh; Anthropic: multi-hour coding agents
 4. `claude fable[high-xhigh]` — LiveBench Long Agentic 82.9% at xhigh; Anthropic: hardest long runs *(opt-in)*
@@ -160,9 +160,9 @@ Confidence says how much the order would survive a new data point: **high** when
 
 ## Code review, second opinion
 
-`review` · confidence: **high** · review task: skips the parent's own vendor
+`review` · confidence: **medium** · review task: skips the parent's own vendor
 
-1. `claude opus[high-xhigh]` — CodeRabbit: 85.1% of critical bugs at high, best of the board; MacroscopeBench F1 83.5 at xhigh
+1. `claude opus[high-xhigh]` — CodeRabbit: 85.1% of critical bugs at high, best of the board, 78.1% at xhigh; MacroscopeBench F1 83.5 at xhigh
 2. `codex astra[medium-high]` — MacroscopeBench F1 81.6 at high, 92.4% precision; users: catches what others skip
 3. `agy neon[high-xhigh]` — MacroscopeBench F1 80.2 at high; Google: Orchestrator reviewer
 4. `claude sonnet[medium-high]` — MacroscopeBench F1 83.6 at high, level with Opus at a third of the cost
@@ -183,8 +183,8 @@ Confidence says how much the order would survive a new data point: **high** when
 
 1. `codex astra[high-xhigh]` — AI Decathlon architecture 91.7 at xhigh; OpenAI: complex decisions
 2. `agy carbon[high]` — Google: coordinator and system design; users: Carbon plans, Neon executes; slow, heavy on quota
-3. `claude opus[high-xhigh]` — Anthropic: complex systems engineering, opusplan
-4. `agy neon[high-xhigh]` — AI Decathlon architecture 79.7 at xhigh; Google: default Orchestrator planner
+3. `agy neon[high-xhigh]` — AI Decathlon architecture 79.7 at xhigh; Google: default Orchestrator planner
+4. `claude opus[high-xhigh]` — Anthropic: complex systems engineering, opusplan
 5. `claude fable[high-xhigh]` — users: planning and killing bad approaches *(opt-in)*
 
 - Benchmarks: [AI Decathlon, architecture category (one task)](https://octathlon.wendystars.com/decathlon/en/categories/)
@@ -198,7 +198,7 @@ Confidence says how much the order would survive a new data point: **high** when
 
 ## Refactor or migration across files
 
-`refactor` · confidence: **high**
+`refactor` · confidence: **medium**
 
 1. `codex astra[medium-xhigh]` — Code Migration v1.1 91.8% at max; OpenAI migration row
 2. `claude opus[high]` — Vals Index migration sample 85.7% at high; Anthropic: large-scale refactoring
@@ -220,7 +220,7 @@ Confidence says how much the order would survive a new data point: **high** when
 
 1. `claude sonnet[medium-high]` — Anthropic: well-scoped coding; a tester's regression tests at medium matched high
 2. `codex sol[medium-high]` — OpenAI: write and test code
-3. `agy helium[medium-high]` — Google: Helium for unit tests of well-defined functions; one user saw it add a failing test
+3. `agy helium[medium-high]` — Google: Helium for unit tests of well-defined functions; behind Sol because a user saw it add a test of its own that failed
 4. `agy neon[high-xhigh]` — SWE Atlas test writing 73.3 at xhigh, within the error bars of the top
 
 - Benchmarks: [SWE Atlas test writing (wide error bars; no 5.6 or Helium entry)](https://labs.scale.com/leaderboard/swe-atlas?tab=testwriting)
@@ -272,8 +272,8 @@ Confidence says how much the order would survive a new data point: **high** when
 1. `codex astra[high-xhigh]` — WebDev Arena 3D 2063 and AA-3D 1360, both #1 at max; OpenAI 3D row; users
 2. `claude fable[xhigh]` — WebDev Arena 3D 1906 at xhigh *(opt-in)*
 3. `claude opus[high-xhigh]` — Anthropic: 3D scenes and simulations from code, new in 5.6; users' first impressions agree
-4. `agy neon[high-xhigh]` — WebDev Arena 3D 1830 at xhigh, above Carbon and cheaper
-5. `codex sol[high-xhigh]` — AA-3D 1281 at max, behind Astra only
+4. `codex sol[high-xhigh]` — AA-3D 1281 at max, behind Astra only; above Neon on both 3D boards for less
+5. `agy neon[high-xhigh]` — WebDev Arena 3D 1829 at xhigh, above Carbon and cheaper
 6. `muse wonder[high-xhigh]` — Muse Code builds three.js scenes; for mesh files see asset-3d
 
 - Benchmarks: [Artificial Analysis AA-3D](https://artificialanalysis.ai/evaluations/aa-3d/)
@@ -365,7 +365,7 @@ Confidence says how much the order would survive a new data point: **high** when
 
 `computer-use` · confidence: **medium**
 
-1. `codex astra[medium-high]` — LiveBench Browser 96.6% at max; users' best computer use
+1. `codex astra[medium-high]` — LiveBench Browser 96.6% at max for $2.98 a task, Opus $12; users' best computer use
 2. `agy helium[high-xhigh]` — LiveBench Browser 96.1% at xhigh, above Neon at under a third of its cost; Google: computer use
 3. `codex terra[medium-high]` — OpenAI computer-use row; LiveBench Browser 93.1% at max
 4. `claude opus[medium-high]` — LiveBench Browser 97.4% and CUA-bench Work 45.0%, both #1 at max; Anthropic: computer use
@@ -401,8 +401,8 @@ Confidence says how much the order would survive a new data point: **high** when
 
 `security` · confidence: **low** · review task: skips the parent's own vendor
 
-1. `codex astra[high-xhigh]` — users: won long vulnerability hunts; no board has scored 6.3 Astra
-2. `grok grok 4.7[high-xhigh]` — CWE-Bench-AA 68.3% at xhigh, the only pick here with an independent score
+1. `codex astra[high-xhigh]` — users of the earlier 6.x Astra: won long vulnerability hunts; no board has scored 6.3
+2. `grok grok 4.7[high-xhigh]` — CWE-Bench-AA 68.3% at xhigh, the only pick here with an independent score; second because headless Grok cannot run commands that need approval
 3. `agy neon[high-xhigh]` — Google: level with Carbon or better on most of its security tests, at lower cost
 4. `claude opus[high-xhigh]` — users: the audit pass; its safeguards can hand security work to an older model or refuse it
 
@@ -470,7 +470,7 @@ Confidence says how much the order would survive a new data point: **high** when
 1. `codex astra[medium-high]` — users: multi-site keyword work; Previsible SEO quiz 87%
 2. `agy neon[medium-high]` — research strength plus web search; Previsible SEO quiz 83%
 3. `claude opus[medium-high]` — users: SEO seat next to Astra (5.5)
-4. `grok grok 4.7[medium-high]` — native web and X search; Previsible SEO quiz 82%
+4. `grok grok 4.7[medium-high]` — native web and X search; Previsible SEO quiz 82%; last because a headless page fetch that needs approval ends its run
 
 - Benchmarks: [Previsible AI SEO Benchmark (multiple choice, effort not stated)](https://previsible.com/ai-seo-benchmark/)
 - Users: [Astra for multi-site keyword work (@kagayakimann, 2026-12-14)](https://x.com/kagayakimann/status/2132299937660760530)
@@ -511,7 +511,7 @@ Which CLI documents a way to read remaining quota without starting a model turn 
 | agy | `agy usage --json` (1.5.22+), per model group, 5-hour and weekly windows ([docs](https://antigravity.google/docs/cli/commands/usage/)) | skips agy when a window is under `near_limit` (10%) |
 | claude | status line `rate_limits` and stream-json `rate_limit_event`, interactive or SDK only ([docs](https://code.claude.com/docs/en/statusline)) | cool-off after a real limit |
 | codex | `account/rateLimits/read` in `codex app-server` only; nothing in `codex exec --json` ([docs](https://learn.chatgpt.com/docs/app-server)) | cool-off after a real limit; app-server is out of scope |
-| muse | `muse usage` (1.4.13+, no model turn); `--json` exists but its fields are undocumented ([docs](https://dev.meta.ai/docs/muse-code/subscriptions)) | cool-off after a real limit |
+| muse | `muse usage` (1.4.13+, no model turn); `--json` exists but its fields are undocumented ([docs](https://dev.meta.ai/docs/muse-code/subscriptions)) | skipped when it reports no allowance; cool-off after a real limit |
 | grok | none documented | cool-off after a real limit |
 
 Plan detection reads the login command each CLI already has: `claude auth status` (JSON, `subscriptionType`), `codex login status` (ChatGPT or API key), `grok models` (grok.com login).

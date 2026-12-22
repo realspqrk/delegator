@@ -71,7 +71,8 @@ sys.exit(0)
 '''
 CLIS = ("claude", "codex", "grok", "agy", "muse")
 # Pinned: these tests break the first pick, whichever model the shipped matrix ranks first.
-ROUTES = {"routes": {"implement": ["codex astra[medium-high]", "claude sonnet[medium-high]", "agy neon[medium-high]"]}}
+ROUTES = {"routes": {"lookup": ["codex luna[low-medium]", "claude haiku[low-medium]", "agy helium[low-medium]"],
+                     "implement": ["codex astra[medium-high]", "claude sonnet[medium-high]", "agy neon[medium-high]"]}}
 
 
 def make_stubs(names=CLIS, cmd_only=()):
@@ -290,6 +291,9 @@ class Health(unittest.TestCase):
         self.assertEqual((report["clis"]["muse"]["status"], report["clis"]["muse"]["login"]), ("blocked", "no allowance"))
         self.assertIn("codex", self.routed(report, "implement")["pick"])  # the next ready pick
         self.assertEqual(code, 0)
+        self.config({"routes": {"implement": ["muse spark[medium]"]}})  # nothing else to route to
+        _, code = self.check(tasks=["implement"], env={"STUB_MUSE_USAGE": json.dumps({"reason": "no_allowance"})})
+        self.assertEqual(code, 1)
 
     def test_stale_route_cache_still_picks_a_blocked_cli(self):
         self.state.mkdir(parents=True, exist_ok=True)
@@ -445,6 +449,9 @@ class Health(unittest.TestCase):
         self.assertIn("example.invalid/billing", readiness.fix_for(clis["muse"]["findings"]))
         self.assertEqual(clis["agy"]["live"], "skipped")
         self.assertEqual(code, 1, "implement picks codex, which the canary found logged out")
+        remedy = " ".join(f["remedy"] for f in self.routed(report, "implement")["findings"])
+        self.assertIn("--skip codex", remedy)
+        self.assertIn("claude", remedy)  # the next ready pick
         self.assertEqual(sorted(p.name for p in self.project.iterdir()), before, "canaries must leave no file in the project")
         self.assertIn("--no-limit-wait", seen["claude"], "a canary is one model turn: no limit wait and resume (finding 13)")
         report, _ = self.check(live=True, trust=True, launch=self.fake_spawn(outcomes, seen))

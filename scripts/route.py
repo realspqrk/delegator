@@ -158,7 +158,9 @@ def muse_no_allowance():
     binary = reg.shutil.which("muse")
     if not binary:
         return False
-    _, out, _ = reg.run_checked([binary, "usage", "--json"], T_USAGE)
+    code, out, _ = reg.run_checked([binary, "usage", "--json"], T_USAGE)
+    if code is None:  # timed out or did not start: partial output proves nothing
+        return False
     try:
         return json.loads(out[out.index("{"):out.rindex("}") + 1]).get("reason") == "no_allowance"
     except (ValueError, AttributeError, TypeError):
@@ -549,7 +551,8 @@ def init_config(scan):
         fail("%s exists; edit it instead" % path)
     clis = {}
     for name, row in scan["clis"].items():
-        entry = {"use": row["state"] in USABLE}
+        # A missing plan allowance is temporary: the scan blocks it, the config must not outlive it.
+        entry = {"use": row["state"] in USABLE + (NO_ALLOWANCE,)}
         if row.get("plan"):
             entry["plan"] = row["plan"]
         clis[name] = entry
